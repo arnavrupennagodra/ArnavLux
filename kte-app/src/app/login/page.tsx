@@ -4,19 +4,41 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
     const [isLoading, setIsLoading] = useState(false);
+    const router = useRouter();
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
-        // Simulate login
-        setTimeout(() => {
+
+        const form = e.target as HTMLFormElement;
+        const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+        const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+
+        try {
+            const res = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
+
+            if (res.ok) {
+                alert("Login successful! Redirecting...");
+                router.refresh(); // Update auth state in components
+                router.push("/");
+            } else {
+                const data = await res.json();
+                alert(data.error || "Login failed");
+            }
+        } catch (error) {
+            console.error("Login error:", error);
+            alert("Something went wrong");
+        } finally {
             setIsLoading(false);
-            // In a real app, redirect or update auth state here
-            alert("Login simulated (Backend not connected)");
-        }, 1500);
+        }
     };
 
     return (

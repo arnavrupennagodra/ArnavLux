@@ -125,12 +125,29 @@ export function Header() {
                                 <Link
                                     key={item.name}
                                     href={item.href}
-                                    className="text-2xl font-playfair text-white hover:text-primary transition-colors"
+                                    className="text-3xl font-playfair text-white hover:text-primary transition-colors"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                     {item.name}
                                 </Link>
                             ))}
+                            <div className="h-px bg-white/10 my-2" />
+                            <Link
+                                href="/wishlist"
+                                className="text-xl font-playfair text-neutral-400 hover:text-white transition-colors flex items-center gap-3"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                            >
+                                <Heart className="w-5 h-5" />
+                                Wishlist
+                            </Link>
+                            <Link
+                                href="/login"
+                                className="text-xl font-playfair text-neutral-400 hover:text-white transition-colors flex items-center gap-3"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                            >
+                                <User className="w-5 h-5" />
+                                Login
+                            </Link>
                         </nav>
                     </motion.div>
                 )}

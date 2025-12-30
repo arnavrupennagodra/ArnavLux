@@ -53,9 +53,9 @@ export const GalleryReel = ({ items }: GalleryReelProps) => {
     const activeItem = selectedId !== null ? items[selectedId] : null;
 
     return (
-        <section ref={targetRef} className="relative h-[400vh] bg-neutral-950">
-            {/* Sticky Container */}
-            <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+        <section ref={targetRef} className="relative min-h-screen md:h-[400vh] bg-neutral-950">
+            {/* Desktop: Sticky Horizontal Scroll */}
+            <div className="hidden md:flex sticky top-0 h-screen items-center overflow-hidden">
                 <motion.div
                     style={{ x, skewX }}
                     className="flex gap-10 pl-[10vw]"
@@ -66,8 +66,8 @@ export const GalleryReel = ({ items }: GalleryReelProps) => {
                             layoutId={`card-${index}`}
                             onClick={() => setSelectedId(index)}
                             className={`relative flex-shrink-0 cursor-pointer group bg-neutral-900 overflow-hidden ${item.size === 'wide' ? 'w-[600px] aspect-video' :
-                                    item.size === 'large' ? 'w-[500px] aspect-[3/4]' :
-                                        'w-[350px] aspect-[3/4]'
+                                item.size === 'large' ? 'w-[500px] aspect-[3/4]' :
+                                    'w-[350px] aspect-[3/4]'
                                 }`}
                             whileHover={{ scale: 0.98, opacity: 0.8 }}
                             transition={{ duration: 0.4 }}
@@ -88,6 +88,32 @@ export const GalleryReel = ({ items }: GalleryReelProps) => {
 
                 {/* Background Particles/Atmosphere */}
                 <div className="absolute inset-0 pointer-events-none z-0 mix-blend-screen bg-[url('/noise.png')] opacity-5"></div>
+            </div>
+
+            {/* Mobile: Vertical Scroll */}
+            <div className="md:hidden flex flex-col gap-6 p-6 pb-24">
+                {items.map((item, index) => (
+                    <motion.div
+                        key={`mobile-${index}`}
+                        onClick={() => setSelectedId(index)}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: index * 0.1 }}
+                        className="relative w-full aspect-[3/4] bg-neutral-900 overflow-hidden cursor-pointer group"
+                    >
+                        <Image
+                            src={item.src}
+                            alt={item.title}
+                            fill
+                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
+                            <span className="text-xs font-mono text-cyan-400 tracking-widest uppercase mb-2">{item.category}</span>
+                            <h3 className="text-2xl font-playfair text-white">{item.title}</h3>
+                        </div>
+                    </motion.div>
+                ))}
             </div>
 
             {/* Expanded View */}

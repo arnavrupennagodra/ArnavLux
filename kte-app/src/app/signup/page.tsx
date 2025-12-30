@@ -4,19 +4,41 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
     const [isLoading, setIsLoading] = useState(false);
+    const router = useRouter();
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
-        // Simulate signup
-        setTimeout(() => {
+
+        const form = e.target as HTMLFormElement;
+        const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+        const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+        const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+
+        try {
+            const res = await fetch("/api/auth/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, password }),
+            });
+
+            if (res.ok) {
+                alert("Account created! Redirecting to login...");
+                router.push("/login");
+            } else {
+                const data = await res.json();
+                alert(data.error || "Signup failed");
+            }
+        } catch (error) {
+            console.error("Signup error:", error);
+            alert("Something went wrong");
+        } finally {
             setIsLoading(false);
-            // In a real app, redirect or update auth state here
-            alert("Account creation simulated (Backend not connected)");
-        }, 1500);
+        }
     };
 
     return (

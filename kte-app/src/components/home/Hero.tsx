@@ -82,8 +82,8 @@ export default function Hero() {
                     transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
                     className="relative"
                 >
-                    <h1 className="text-6xl md:text-8xl lg:text-9xl font-playfair font-bold text-white mb-8 leading-tight tracking-tight relative z-10 drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]">
-                        <TextScramble text="FUTURE" /> <br className="hidden md:block" />
+                    <h1 className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-playfair font-bold text-white mb-8 leading-tight tracking-tight relative z-10 drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]">
+                        <TextScramble text="FUTURE" /> <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-primary to-white animate-pulse-slow">
                             <TextScramble text="LUXE" />
                         </span>
@@ -103,7 +103,7 @@ export default function Hero() {
                 </motion.div>
 
                 <motion.p
-                    className="max-w-xl mx-auto text-lg text-neutral-200 font-inter font-light leading-relaxed mb-12 relative z-10 drop-shadow-md"
+                    className="max-w-xl mx-auto text-sm md:text-lg text-neutral-200 font-inter font-light leading-relaxed mb-12 relative z-10 drop-shadow-md px-4"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
